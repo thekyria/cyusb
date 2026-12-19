@@ -599,7 +599,7 @@ int CYUSBAPI CyUSB_impl::_checkChange(){
 
   CCyUSBDevice* tempdev = new CCyUSBDevice();
   for ( unsigned int k = 0 ; k != _dev.size() ; ++k ){
-    tempdev->Open(k);
+    tempdev->Open( static_cast<UCHAR>(k) ); // k < deviceCount, a UCHAR
     if ( _dev[k]->VendorID != tempdev->VendorID ){
       delete tempdev;
       return 30;
