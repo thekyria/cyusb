@@ -554,7 +554,7 @@ int CYUSBAPI CyUSB_impl::sendData(int devId,
     temp_out[k] = _toSendData[devId][k];
   //copy(_toSendData[devId].begin(), _toSendData[devId].begin()+outlen, temp_out);
   _outEndpoint[devId]->XferData((UCHAR*) temp_out, outlen );
-  delete temp_out;
+  delete[] temp_out;
 
   // If a read command has already been issued
   if( _rdComBuf[devId].size() > 0 ){
@@ -590,7 +590,7 @@ int CYUSBAPI CyUSB_impl::_checkChange(){
     return 1;
 
   UCHAR deviceCount = _dev.at(0)->DeviceCount();
-  if ( _dev.size() == deviceCount )
+  if ( _dev.size() != deviceCount )
     // Device count and instantiated CCyUSBDevice number does not match!
     return 2;
 

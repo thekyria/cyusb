@@ -6,7 +6,9 @@
 // This header was missing from the repository and was reconstructed from
 // src/cyusb_imp.cpp. The member layout and the constant values below were
 // read back from the prebuilt lib/CyUSB.dll (x86), so they match the
-// original build.
+// original build, except that SIZETOSENDDATA and SIZEINDATA were enlarged:
+// the original sizes (0xFFFF and 0x8000) could overflow when the command
+// buffers or the GPIF read count were near their limits.
 
 #include <windows.h>
 #include "CyAPI.h"
@@ -24,10 +26,12 @@ using std::vector;
 #define SIZEBUFFERREAD  0x8000
 // Max 16-bit words a single sendData() may read back over GPIF
 #define MAXGPIFCOUNTER  0xFFFF
-// Size, in 16-bit words, of the per-device outgoing packet buffer
-#define SIZETOSENDDATA  0xFFFF
-// Size, in 16-bit words, of the shared incoming data buffer
-#define SIZEINDATA      0x8000
+// Size, in 16-bit words, of the per-device outgoing packet buffer:
+// 2 header words + a full read buffer + a full write buffer
+#define SIZETOSENDDATA  (2 + SIZEBUFFERREAD + SIZEBUFFERWRITE)
+// Size, in 16-bit words, of the shared incoming data buffer:
+// sendData() reads back up to MAXGPIFCOUNTER words
+#define SIZEINDATA      MAXGPIFCOUNTER
 
 class CyUSB_impl : public CyUSB {
 
