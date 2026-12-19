@@ -32,7 +32,7 @@ jobs:
 
       # cyusb_test is interactive and needs a real device, so it is built
       # but not run.
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: cyusb-${{ matrix.arch }}-${{ matrix.config }}
           path: |
